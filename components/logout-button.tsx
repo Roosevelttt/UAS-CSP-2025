@@ -1,17 +1,32 @@
-"use client";
-
-import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import type { ComponentProps } from "react";
 
-export function LogoutButton() {
-  const router = useRouter();
+async function logout() {
+  "use server";
 
-  const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.push("/auth/login");
-  };
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/login");
+}
 
-  return <Button onClick={logout}>Logout</Button>;
+type LogoutButtonProps = {
+  label?: string;
+  size?: ComponentProps<typeof Button>["size"];
+  variant?: ComponentProps<typeof Button>["variant"];
+};
+
+export function LogoutButton({
+  label = "Logout",
+  size = "sm",
+  variant = "outline",
+}: LogoutButtonProps) {
+  return (
+    <form action={logout}>
+      <Button type="submit" size={size} variant={variant}>
+        {label}
+      </Button>
+    </form>
+  );
 }

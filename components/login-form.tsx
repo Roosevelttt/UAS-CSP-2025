@@ -65,7 +65,7 @@ export function LoginForm({ className, action, ...props }: LoginFormProps) {
               </p>
             ) : null}
             <Button type="submit" className="w-full" disabled={pending}>
-              {pending ? "Memproses..." : "Login"}
+              {pending ? "Loading..." : "Login"}
             </Button>
           </form>
         </CardContent>
